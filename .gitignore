@@ -84,3 +84,7 @@ target/
 
 # ===== Buffer C Harness =====
 .claude/buffer-c-state.json
+
+# ===== Buffer C Deploy =====
+publish/
+deploy/linux-x64/

@@ -1,0 +1,24 @@
+[Unit]
+Description=Buffer C — SEMI Factory Automation Middleware
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+ExecStart=/opt/b16bufferc/B16BufferC.App
+WorkingDirectory=/opt/b16bufferc
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=buffer-c
+
+# Security hardening
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/b16bufferc/data
+
+[Install]
+WantedBy=multi-user.target
