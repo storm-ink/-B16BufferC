@@ -1,0 +1,83 @@
+# ===== Obsidian =====
+.obsidian/
+.trash/
+.DS_Store
+
+# ===== OS (Windows) =====
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ===== IDE / Editor =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===== Node.js =====
+node_modules/
+npm-debug.log*
+package-lock.json
+yarn.lock
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+.venv/
+venv/
+env/
+.env
+
+# ===== C# / .NET =====
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+/packages/
+
+# ===== C++ =====
+build/
+cmake-build-*/
+*.o
+*.obj
+*.out
+*.a
+*.lib
+*.so
+*.dylib
+
+# ===== Java =====
+*.class
+*.jar
+*.war
+target/
+.gradle/
+
+# ===== Rust =====
+target/
+
+# ===== Go =====
+*.exe~
+
+# ===== General =====
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
+.env.local
+.env.*.local
+
+# ===== Archive =====
+*.zip
+*.tar.gz
+*.rar
+*.7z
