@@ -30,7 +30,7 @@
     protected override async Task OnInitializedAsync()
     {
         _hub = new HubConnectionBuilder()
-            .WithUrl("http://localhost:5000/bufferhub")
+            .WithUrl("http://localhost:5228/bufferhub")
             .WithAutomaticReconnect()
             .Build();
 
