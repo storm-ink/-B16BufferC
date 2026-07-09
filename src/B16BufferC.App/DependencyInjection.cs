@@ -33,7 +33,6 @@ public static class DependencyInjection
         services.AddSingleton<IStateCache, InMemoryStateCache>();
         services.AddSingleton<IEventRouter, EventRouter>();
         services.AddSingleton<EdgeDetector>();
-        services.AddSingleton<PlcCommandWriter>();
         services.AddHostedService<BufferCService>();
 
         return services;
