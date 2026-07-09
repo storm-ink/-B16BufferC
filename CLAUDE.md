@@ -2,6 +2,22 @@
 
 半导体工厂自动化中间层软件 — 桥接 MCS（上游制造控制系统）与 PLC（下游可编程逻辑控制器）。
 
+## 会话恢复指令
+
+如果是新会话，先读取进度状态:
+
+```
+1. Read .claude/buffer-c-state.json — 了解当前 Phase/Task 进度
+2. 如果 currentPhase > 0 → 使用 /goal status 查看进度
+3. 如果 currentPhase == 0 → 提示用户执行 Phase 0 环境检查
+```
+
+**Context 分层原则:**
+- 会话启动只加载 CLAUDE.md + MEMORY.md + state.json (~2k tokens)
+- 设计文档由 Agent 启动时按需 Read，不预加载
+- 每个 Phase 用独立 git worktree 隔离
+- Agent 只读自己需要的文档，不加载全部 7 份
+
 ## 架构
 
 ```
@@ -75,16 +91,70 @@ PLC ×15 (8PORT×11 + 16PORT×4, 合计 152 Port)
 
 ## 技术栈
 
-<!-- TODO: 待确定编程语言和框架 -->
+| 层 | 技术 | 说明 |
+|-----|------|------|
+| 运行时 | .NET 10.0 LTS | 跨平台，Ubuntu 22.04+ 部署 |
+| 语言 | C# 14 | async/await 多连接并发 |
+| SECS-II/HSMS | **Secs4Net** 3.x (MIT) | SEMI E37/E5 协议栈 |
+| Modbus TCP | **NModbusAsync** 3.x | 纯异步 I/O |
+| 实时推送 | **SignalR** | ASP.NET Core 内建 |
+| 数据库 | **SQLite** (WAL) + **EF Core** 8.x | 嵌入式，工业现场友好 |
+| 前端 | **Blazor Server** (.NET 10) | 全栈 .NET 统一 |
+| 测试 | **xUnit** | 现代 .NET 首选 |
+| 部署 | Ubuntu 22.04+ | systemd 托管 |
 
 ## 目录结构
 
-<!-- TODO: 待项目初始化后补充 -->
+```
+B16BufferC/
+├── src/
+│   ├── B16BufferC.Core/    # 领域模型、接口、枚举、状态机
+│   ├── B16BufferC.Secs/    # SECS-II/HSMS 通信层 (S1/S2/S5/S6/S9/S10)
+│   ├── B16BufferC.Plc/     # Modbus TCP 通信层 (15路连接、轮询、边缘检测)
+│   ├── B16BufferC.App/     # 后端 Host (编排、DI、SignalR Hub、EF Core)
+│   └── B16BufferC.Web/     # Blazor Server 前端 (实时大屏 + 历史查询)
+├── tests/
+│   ├── B16BufferC.Core.Tests/
+│   ├── B16BufferC.Secs.Tests/
+│   ├── B16BufferC.Plc.Tests/
+│   └── B16BufferC.Web.Tests/
+├── docs/
+│   └── design/             # 技术设计文档
+├── B16BufferC.sln
+└── CLAUDE.md
+```
+
+依赖关系: `App` → `Secs` + `Plc` + `Web`; `Secs`/`Plc`/`Web` → `Core`; `App` → EF Core + SQLite
 
 ## 构建 / 运行 / 测试
 
-<!-- TODO: 待项目初始化后补充 -->
+```bash
+# 恢复依赖
+dotnet restore
+
+# 编译
+dotnet build
+
+# 运行测试
+dotnet test
+
+# 发布 (Ubuntu x64, 自包含)
+dotnet publish -c Release -r linux-x64 --self-contained -o publish/
+
+# 运行 (开发环境)
+dotnet run --project src/B16BufferC.App
+```
 
 ## 编码约定
 
-<!-- TODO: 待确定 -->
+- **命名**: 遵循 [Microsoft C# 命名规范](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions)
+  - 类/方法/属性: PascalCase
+  - 变量/参数: camelCase
+  - 接口: `I` 前缀 (如 `IEventDetector`)
+  - 常量: PascalCase
+  - 私有字段: `_camelCase`
+- **文档注释**: 公有 API（public/protected）必须使用 `///` XML 文档注释
+- **文件组织**: 一个文件一个类，文件名与类名一致
+- **using 排序**: `System` → 第三方 → 项目内部
+- **异步命名**: 异步方法以 `Async` 后缀结尾
+- **格式化**: `.editorconfig` 强制统一格式

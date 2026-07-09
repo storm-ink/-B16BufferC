@@ -20,5 +20,19 @@
       "Bash(uniq:*)"
     ],
     "deny": []
+  },
+  "hooks": {
+    "PreCommit": [
+      {
+        "matcher": "*.cs",
+        "command": "dotnet format src/ --verify-no-changes --verbosity diagnostic 2>&1 || echo 'FORMAT_FAILED'"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash(git commit*)",
+        "command": "dotnet build --no-restore 2>&1 | tail -5"
+      }
+    ]
   }
 }

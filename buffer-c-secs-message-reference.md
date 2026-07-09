@@ -25,7 +25,7 @@ metadata:
 | S1F3  | H→E | 查询指定 SVID               | 回复 S1F4 返回对应 SV 值            |
 | S1F4  | H←E | 返回查询结果                  | 按请求顺序返回各 SV                  |
 | S1F13 | H→E | 建立通讯请求                  | 回复 S1F14(COMMACK)            |
-| S1F14 | H→E | 通讯建立确认                  | 回复 COMMACK + (MDLN, SOFTREV) |
+| S1F14 | H←E | 通讯建立确认                  | 回复 COMMACK + (MDLN, SOFTREV) |
 | S1F15 | H→E | 请求 OFFLINE              | 回复 S1F16(OFLACK)             |
 | S1F16 | H←E | OFFLINE 确认              | 回复 OFLACK                    |
 | S1F17 | H→E | 请求 ONLINE               | 回复 S1F18(ONLACK)             |

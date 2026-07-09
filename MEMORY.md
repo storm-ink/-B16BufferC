@@ -23,6 +23,8 @@ metadata:
 | 5   | [[buffer-c-plc-data-mapping\|PLC 数据采集映射]]      | MCS 需求→PLC 数据反向推导，完整字段清单   |
 | 6   | [[buffer-c-data-flow\|交互数据流]]              | PLC↔Buffer C↔MCS 端到端时序、数据转换与内部逻辑 |
 | 7   | [[buffer-c-mcs-data-requirements\|MCS 数据需求清单]]    | Buffer C→MCS 每一条数据：传什么、何时传、数据源 |
+| 8   | [[REVIEW-ISSUES\|文档审查问题追踪]]                         | 审查发现的问题及处理状态 |
+| 9   | [[2026-07-09-buffer-c-tech-design\|技术设计文档]]           | 完整技术方案：架构、技术栈、数据库、部署 |
 
 ## 🧠 项目记忆
 
@@ -38,6 +40,9 @@ metadata:
 | M6 | [[secs-query-caching]] | S1F3 查询从缓存回复、不穿透PLC |
 | M7 | [[hcack-pattern]] | HCACK=4 先确认后通知的远程命令模式 |
 | M8 | [[source-location]] | 源码与 Obsidian 笔记同目录 |
+| M9 | [[tech-stack]] | 技术栈: .NET 10 + Secs4Net + NModbusAsync + Blazor + SQLite |
+| M10 | [[project-structure]] | 项目结构: 5个src + 4个test + docs |
+| M11 | [[frontend-design]] | Blazor Server 前端: 152 Port 实时大屏 + 历史查询 |
 
 ## 🔗 架构关系
 
@@ -59,4 +64,4 @@ MCS (上游制造控制系统)
 
 ---
 
-*最后更新: 2026-07-08*
+*最后更新: 2026-07-09*

@@ -178,8 +178,8 @@ PLC                          Buffer C                          MCS
 │                              │       CarrierInstalled) ────→│
 │                              │←──── S6F12 (ACKC6) ──────────│
 │                              │                               │
-│   ③ BCR 自动触发读取          │                               │
-│←────── 下发 BCR 触发信号 ────│                               │
+│   ③ PLC 自主触发 BCR 读取     │                               │
+│   (PLC 检测到到位后自动触发)   │                               │
 │                              │                               │
 │   BCR 开始读码               │                               │
 │   bcr_status: IDLE→READING   │                               │
@@ -228,7 +228,7 @@ PLC                          Buffer C                          MCS
 |------|-------------|---------------------------|
 | ① | `position_sensor: 1` | 触发检测 |
 | ② | — | **S6F11** (CEID=203 CarrierInstalled) |
-| ③ | — | 写 Modbus 触发 BCR |
+| ③ | — | PLC 自主触发 BCR 读取 |
 | ④ | `barcode_data: "CARR-12345"` | — |
 | ⑤ | — | **S6F11** (CEID=501 CarrierIDRead, ID=CARR-12345) |
 | ⑥ | — | **S6F11** (CEID=201 CarrierInstallCompleted) |

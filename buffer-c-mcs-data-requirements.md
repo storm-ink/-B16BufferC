@@ -45,7 +45,7 @@ MCS 随时可能通过 S1F3 查询以下 SVID，Buffer C 需从**最近一次 PL
 
 | SVID | 名称 | 回复数据来源 (PLC JSON 字段) | 说明 |
 |:----:|------|----------------------------|------|
-| **14** | ControlState | `control_state` | 1=OFFLINE, 2=GOING_OFFLINE, 3=HOST_OFFLINE, 5=ONLINE_REMOTE |
+| **14** | ControlState | `control_state` | 1=OFFLINE, 2=GOING_OFFLINE, 3=HOST_OFFLINE, 4=ONLINE_LOCAL, 5=ONLINE_REMOTE |
 | **15** | EnhancedCarriers | `carrier_present`, `carrier_id`, `carrier_state`, `carrier_location` 等 | 所有 Carrier 详细信息 |
 | **21** | SCState | `sc_state` | 1=INIT, 2=PAUSED, 3=AUTO, 4=PAUSING |
 | **29** | EnhancedUnits | `devicename`, `unit_id`, `device_status`, `unit_service_status` | 所有 Buffer Unit 信息 |
@@ -75,8 +75,8 @@ MCS 下发远程命令，Buffer C 处理后回复 HCACK：
 
 |  CEID   | 事件名称                    | 触发条件 (PLC 数据变化)                             | 上报数据                                |
 | :-----: | ----------------------- | ------------------------------------------- | ----------------------------------- |
-| **204** | CarrierInstalled        | `position_sensor: false → true`             | CEID + UnitID + Timestamp           |
-| **203** | CarrierRemoved          | `position_sensor: true → false`             | CEID + UnitID + Timestamp           |
+| **203** | CarrierInstalled        | `position_sensor: false → true`             | CEID + UnitID + Timestamp           |
+| **204** | CarrierRemoved          | `position_sensor: true → false`             | CEID + UnitID + Timestamp           |
 | **501** | CarrierIDRead           | BCR 读码完成 (`bcr_status=COMPLETED` 或 `ERROR`) | CEID + `IDReadStatus` + `CarrierID` |
 | **201** | CarrierInstallCompleted | 安装流程全部完成                                    | CEID + CarrierID + UnitID           |
 | **202** | CarrierRemoveCompleted  | 取走流程全部完成                                    | CEID + CarrierID + UnitID           |
@@ -88,7 +88,7 @@ MCS 下发远程命令，Buffer C 处理后回复 HCACK：
   │
   │  position_sensor: 0→1
   ├──→ 检测到到位
-  │                                ──→ S6F11 (CEID=204 CarrierInstalled)
+  │                                ──→ S6F11 (CEID=203 CarrierInstalled)
   │
   │  bcr_status: IDLE→READING→COMPLETED
   ├──→ BCR 读码结果
@@ -154,8 +154,8 @@ S6F11 (CEID=101 AlarmCleared)       ←  sub_state: ALARM→NO_ALARM
 
 | PLC JSON 字段 | 变化检测 | 触发上报 |
 |--------------|---------|---------|
-| `position_sensor` | `false→true` | → S6F11 (CEID=204 CarrierInstalled) + 启动 BCR |
-| `position_sensor` | `true→false` | → S6F11 (CEID=203 CarrierRemoved) |
+| `position_sensor` | `false→true` | → S6F11 (CEID=203 CarrierInstalled) + 启动 BCR |
+| `position_sensor` | `true→false` | → S6F11 (CEID=204 CarrierRemoved) |
 | `bcr_status` | `→COMPLETED` | → S6F11 (CEID=501 CarrierIDRead) |
 | `bcr_status` | `→ERROR` | → S6F11 (CEID=501 CarrierIDRead, IDReadStatus=1) |
 | `install_in_progress` | `true→false` | → S6F11 (CEID=201 CarrierInstallCompleted) |

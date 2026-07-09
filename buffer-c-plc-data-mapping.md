@@ -62,7 +62,7 @@ metadata:
 |------|--------|------------|
 | `device_status` | `ONLINE` / `OFFLINE` / `FAULT` | — |
 | `unit_service_status` | `IN_SERVICE` / `OUT_OF_SERVICE` | → CEID 301/302 |
-| `control_state` | 1=OFFLINE, 2=GOING_OFFLINE, 3=HOST_OFFLINE, 5=ONLINE_REMOTE | **SVID 14** |
+| `control_state` | 1=OFFLINE, 2=GOING_OFFLINE, 3=HOST_OFFLINE, 4=ONLINE_LOCAL, 5=ONLINE_REMOTE | **SVID 14** |
 | `sc_state` | 1=INIT, 2=PAUSED, 3=AUTO, 4=PAUSING | **SVID 21** |
 | `sub_state` | `NO_ALARM` / `ALARM` | 与 AlarmSet 联动 |
 
@@ -161,8 +161,8 @@ INSTALLED
 
 | 信号变化 | → Buffer C 动作 |
 |---------|----------------|
-| `position_sensor: false → true` | → 触发 Carrier Installed (CEID 204)，启动 BCR 读取 |
-| `position_sensor: true → false` | → 触发 Carrier Removed (CEID 203) |
+| `position_sensor: false → true` | → 上报 CarrierInstalled (CEID=203)；PLC 自主触发 BCR 读取 |
+| `position_sensor: true → false` | → 上报 CarrierRemoved (CEID=204) |
 | `door_status: OPEN` | → 阻止 PAUSE/RESUME 命令，返回 HCACK=2（当前无法执行） |
 | `light_curtain: true` | → 触发 Alarm（安全侵入） |
 
@@ -337,7 +337,7 @@ Buffer C 侧维护 IP ↔ PLC 名称的映射表，**JSON 中不需要嵌套 PLC
 | 3 | `port_exists` | `true` / `false` | 该 Port 物理是否存在 |
 | 4 | `device_status` | `"ONLINE"` / `"OFFLINE"` / `"FAULT"` | 设备在线状态 |
 | 5 | `unit_service_status` | `"IN_SERVICE"` / `"OUT_OF_SERVICE"` | 设备服务状态 |
-| 6 | `control_state` | `1`=OFFLINE / `2`=GOING_OFFLINE / `3`=HOST_OFFLINE / `5`=ONLINE_REMOTE | 控制状态，映射 **SVID 14** |
+| 6 | `control_state` | `1`=OFFLINE / `2`=GOING_OFFLINE / `3`=HOST_OFFLINE / `4`=ONLINE_LOCAL / `5`=ONLINE_REMOTE | 控制状态，映射 **SVID 14** |
 | 7 | `sc_state` | `1`=INIT / `2`=PAUSED / `3`=AUTO / `4`=PAUSING | 系统状态，映射 **SVID 21** |
 | 8 | `sub_state` | `"NO_ALARM"` / `"ALARM"` | 告警子状态 |
 | 9 | `carrier_present` | `true` / `false` | 是否有 Carrier 在位 |

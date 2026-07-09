@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/B16BufferC.App/B16BufferC.App.csproj" />
+    <Project Path="src/B16BufferC.Core/B16BufferC.Core.csproj" />
+    <Project Path="src/B16BufferC.Plc/B16BufferC.Plc.csproj" />
+    <Project Path="src/B16BufferC.Secs/B16BufferC.Secs.csproj" />
+    <Project Path="src/B16BufferC.Web/B16BufferC.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/B16BufferC.Core.Tests/B16BufferC.Core.Tests.csproj" />
+    <Project Path="tests/B16BufferC.Plc.Tests/B16BufferC.Plc.Tests.csproj" />
+    <Project Path="tests/B16BufferC.Secs.Tests/B16BufferC.Secs.Tests.csproj" />
+    <Project Path="tests/B16BufferC.Web.Tests/B16BufferC.Web.Tests.csproj" />
+  </Folder>
+</Solution>

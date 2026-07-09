@@ -60,8 +60,8 @@ MCS → S2F41(CarrierDataRemove, {CARRIERID}) → Buffer C → S2F42 → S6F11(C
 - **UnitOutOfService(302)**: Buffer C → S6F11 → MCS
 
 ### Carrier 事件
-- **CarrierInstalled(204)**: AGV 自动放 Carrier 到 Buffer 时上报
-- **CarrierRemoved(203)**: AGV 自动从 Buffer 取走 Carrier 时上报
+- **CarrierInstalled(203)**: AGV 自动放 Carrier 到 Buffer 时上报
+- **CarrierRemoved(204)**: AGV 自动从 Buffer 取走 Carrier 时上报
 - **CarrierInstallCompleted(201)**: 手动放 Carrier（含 BCR NG/UNK carrier）
 - **CarrierRemoveCompleted(202)**: 手动取走 Carrier
 

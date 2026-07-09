@@ -81,3 +81,6 @@ target/
 *.tar.gz
 *.rar
 *.7z
+
+# ===== Buffer C Harness =====
+.claude/buffer-c-state.json

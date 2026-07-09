@@ -39,7 +39,7 @@ INSTALLED
 NO ALARMS ⇄ ALARMS
 
 ## 关键数据项
-- **SVID 14 (ControlState)**: 1=OFFLINE, 2=Going OFFLINE, 3=Host OFFLINE, 5=ONLINE REMOTE
+- **SVID 14 (ControlState)**: 1=OFFLINE, 2=Going OFFLINE, 3=Host OFFLINE, 4=ONLINE LOCAL, 5=ONLINE REMOTE
 - **SVID 15 (EnhancedCarriers)**: 所有 Carrier 详细信息
 - **SVID 21 (SCState)**: 系统状态
 - **SVID 29 (EnhancedUnits)**: 所有 Buffer Unit 信息
