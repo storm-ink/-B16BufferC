@@ -1,7 +1,71 @@
-﻿@page "/"
+@page "/"
+@using Microsoft.AspNetCore.SignalR.Client
+@using B16BufferC.Web.Models
+@implements IAsyncDisposable
+@rendermode InteractiveServer
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Buffer C Dashboard</PageTitle>
 
-<h1>Hello, world!</h1>
+<h3>Buffer C — 实时状态大屏</h3>
+<p>PLC 连接: @_plcCount | 活跃告警: @_activeAlarms | @DateTime.Now.ToString("HH:mm:ss")</p>
 
-Welcome to your new app.
+<div style="display:flex;flex-wrap:wrap;gap:6px;max-width:1100px;">
+    @foreach (var unit in _units.Values.OrderBy(u => u.DeviceName).ThenBy(u => u.UnitId))
+    {
+        <div style="width:58px;height:38px;font-size:10px;text-align:center;
+             background:@GetPortColor(unit);color:#fff;border-radius:4px;padding:2px;"
+             title="@unit.DeviceName P@(unit.UnitId) @(unit.CarrierId ?? "空闲")">
+            <div style="font-weight:bold">P@(unit.UnitId)</div>
+            <div style="font-size:8px">@(unit.CarrierPresent ? (unit.CarrierId?[..System.Math.Min(8, unit.CarrierId?.Length ?? 0)] ?? "") : "空闲")</div>
+        </div>
+    }
+</div>
+
+@code {
+    private HubConnection? _hub;
+    private readonly Dictionary<string, UnitState> _units = new();
+    private int _plcCount;
+    private int _activeAlarms;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _hub = new HubConnectionBuilder()
+            .WithUrl("http://localhost:5000/bufferhub")
+            .WithAutomaticReconnect()
+            .Build();
+
+        _hub.On<UnitState>("UnitUpdate", data =>
+        {
+            var key = $"{data.DeviceName}_{data.UnitId}";
+            _units[key] = data;
+            InvokeAsync(StateHasChanged);
+        });
+
+        _hub.On<object>("AlarmEvent", _ =>
+        {
+            _activeAlarms++;
+            InvokeAsync(StateHasChanged);
+        });
+
+        _hub.On<object>("SCStateChange", _ =>
+        {
+            InvokeAsync(StateHasChanged);
+        });
+
+        try { await _hub.StartAsync(); } catch { /* Server not ready yet */ }
+    }
+
+    private static string GetPortColor(UnitState u) => u switch
+    {
+        { PortExists: false } => "#333",
+        { CarrierPresent: true } => "#2a6",
+        { UnitAlarm: true } => "#c33",
+        _ => "#555"
+    };
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_hub != null) await _hub.DisposeAsync();
+    }
+}
+
